@@ -3,11 +3,10 @@ import {
   Search,
   ChevronLeft,
   ChevronRight,
-  MoreVertical,
   Edit,
   Trash,
 } from "lucide-react";
-import { fetchUser, deleteUser } from "../../services/user.service";
+import { fetchUser, deleteUser , updateUser} from "../../services/user.service";
 import { UserContext } from "../../context/UserProvider";
 import Swal from "sweetalert2";
 interface UserType {
@@ -26,7 +25,7 @@ function UserTable() {
   const [user, setUser] = useState<UserType[]>([]);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
-  const [openId, setOpenId] = useState<number | null>(null);
+
 
   const itemsPerPage = 5;
 
@@ -60,16 +59,143 @@ function UserTable() {
       })
   }
 
+const EditUser = (item: any) => {
+  Swal.fire({
+    title: '<h2 class="text-2xl font-bold text-gray-800">ແກ້ໄຂຂໍ້ມູນຜູ້ໃຊ້</h2>',
+    html: `
+      <div class="mt-4 text-left">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="flex flex-col">
+            <label class="text-sm font-semibold text-gray-600 mb-1">ຊື່</label>
+            <input id="swal-name" class="swal2-input-custom" placeholder="ປ້ອນຊື່..." value="${item.name}">
+          </div>
+
+          <div class="flex flex-col">
+            <label class="text-sm font-semibold text-gray-600 mb-1">ນາມສະກຸນ</label>
+            <input id="swal-lastname" class="swal2-input-custom" placeholder="ປ້ອນນາມສະກຸນ..." value="${item.lastname}">
+          </div>
+
+          <div class="flex flex-col">
+            <label class="text-sm font-semibold text-gray-600 mb-1">ເພດ</label>
+            <select id="swal-gender" class="swal2-input-custom">
+              <option value="">-- ເລືອກເພດ --</option>
+              <option value="ຊາຍ" ${item.gender === "ຊາຍ" ? "selected" : ""}>ຊາຍ</option>
+              <option value="ຍິງ" ${item.gender === "ຍິງ" ? "selected" : ""}>ຍິງ</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col">
+            <label class="text-sm font-semibold text-gray-600 mb-1">ເບີໂທ</label>
+            <input id="swal-tel" class="swal2-input-custom" placeholder="020-xxxx-xxxx" value="${item.tel}">
+          </div>
+
+          <div class="flex flex-col md:col-span-2">
+            <label class="text-sm font-semibold text-gray-600 mb-1">Email</label>
+            <input id="swal-email" type="email" class="swal2-input-custom" placeholder="example@email.com" value="${item.email}">
+          </div>
+
+          <div class="flex flex-col md:col-span-2">
+            <label class="text-sm font-semibold text-gray-600 mb-1">ສິດຜູ້ໃຊ້ (Role)</label>
+            <select id="swal-role" class="swal2-input-custom">
+              <option value="">-- ເລືອກສິດ --</option>
+              <option value="ແອັດມິນ" ${item.role === "ແອັດມິນ" ? "selected" : ""}>ແອັດມິນ</option>
+              <option value="ພະນັກງານຈັດສົ່ງ" ${item.role === "ພະນັກງານຈັດສົ່ງ" ? "selected" : ""}>ພະນັກງານຈັດສົ່ງ</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <style>
+        .swal2-input-custom {
+          width: 100%;
+          padding: 0.6rem 0.75rem;
+          font-size: 0.95rem;
+          border: 1px solid #d1d5db;
+          border-radius: 0.5rem;
+          outline: none;
+          transition: all 0.2s;
+        }
+        .swal2-input-custom:focus {
+          border-color: #6366f1;
+          ring: 2px;
+          ring-color: #6366f1;
+          box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+        }
+        .swal2-popup {
+          padding: 2rem;
+          border-radius: 1rem;
+        }
+      </style>
+    `,
+    showCancelButton: true,
+    confirmButtonText: "ບັນທຶກຂໍ້ມູນ",
+    cancelButtonText: "ຍົກເລີກ",
+    confirmButtonColor: "#4F46E5", // Indigo 600
+    cancelButtonColor: "#9CA3AF", // Gray 400
+    focusConfirm: false,
+    preConfirm: () => {
+      // ດຶງຂໍ້ມູນອອກມາ ແລະ ກວດສອບຄວາມຖືກຕ້ອງເບື້ອງຕົ້ນ
+      const name = (document.getElementById("swal-name") as HTMLInputElement).value;
+      const lastname = (document.getElementById("swal-lastname") as HTMLInputElement).value;
+      const gender = (document.getElementById("swal-gender") as HTMLSelectElement).value;
+      const tel = (document.getElementById("swal-tel") as HTMLInputElement).value;
+      const email = (document.getElementById("swal-email") as HTMLInputElement).value;
+      const role = (document.getElementById("swal-role") as HTMLSelectElement).value;
+
+      if (!name || !lastname || !email) {
+        Swal.showValidationMessage("ກະລຸນາປ້ອນຂໍ້ມູນໃຫ້ຄົບຖ້ວນ!");
+        return false;
+      }
+
+      return { name, lastname, gender, tel, email, role };
+    }
+  }).then(async (result) => {
+    if (result.isConfirmed) {
+      const data = result.value;
+      const id = item.userID;
+      const password = item.password; // ໃຊ້ password ເດີມຕາມ code ຂອງທ່ານ
+
+      try {
+        const updateSuccess = await updateUser(
+          id, 
+          data.name, 
+          data.lastname, 
+          data.gender, 
+          data.tel, 
+          data.email, 
+          password, 
+          data.role
+        );
+
+        if (updateSuccess) {
+          Swal.fire({
+            title: "ສຳເລັດ!",
+            text: "ແກ້ໄຂຂໍ້ມູນຜູ້ໃຊ້ຮຽບຮ້ອຍແລ້ວ",
+            icon: "success",
+            timer: 2000,
+            showConfirmButton: false
+          });
+          showUsers();
+        }
+      } catch (error) {
+        console.error(error);
+        Swal.fire("ຜິດພາດ", "ບໍ່ສາມາດອັບເດດຂໍ້ມູນໄດ້", "error");
+      }
+    }
+  });
+};
+
   useEffect(() => {
     showUsers();
   }, [refresh]);
 
   // filter
-  const filtered = user.filter((item) =>
-    `${item.name} ${item.lastname} ${item.email}`
-      .toLowerCase()
-      .includes(search.toLowerCase())
-  );
+const filtered = user.filter((item) =>
+  item.role !== "ລູກຄ້າ" && 
+  `${item.name} ${item.lastname} ${item.email} ${item.tel} ${item.gender} ${item.role}`
+    .toLowerCase()
+    .includes(search.toLowerCase())
+);
 
   // pagination
   const totalPages = Math.ceil(filtered.length / itemsPerPage);
@@ -128,42 +254,10 @@ function UserTable() {
 
                     {/* ACTION */}
                     <td className="px-6 py-5 text-center relative">
-
-                      {/* BUTTON */}
-                      <button
-                        onClick={() =>
-                          setOpenId(openId === item.userID ? null : item.userID)
-                        }
-                        className="p-2 rounded-md hover:bg-gray-200"
-                      >
-                        <MoreVertical />
-                      </button>
-
-                      {/* DROPDOWN */}
-                      {openId === item.userID && (
-                        <div className="absolute right-0 mt-2 w-36 bg-white border rounded-lg shadow-lg z-50">
-
-                          <button
-                            onClick={() => {
-                              console.log("Edit:", item.userID);
-                              setOpenId(null);
-                            }}
-                            className="w-full flex items-center gap-2 px-4 py-2 hover:bg-gray-100"
-                          >
-                            <Edit size={16} /> ແກ້ໄຂ
-                          </button>
-
-                          <button
-                            onClick={() => {
-                              removeUser(item.userID)
-                            }}
-                            className="w-full flex items-center gap-2 px-4 py-2 text-red-500 hover:bg-gray-100"
-                          >
-                            <Trash size={16} /> ລຶບ
-                          </button>
-
-                        </div>
-                      )}
+                       <div className="flex space-x-1.5 justify-center">
+                          <button onClick={()=>EditUser(item)} className="text-blue-600 cursor-pointer hover:text-blue-800"><Edit/></button>
+                          <button onClick={()=>removeUser(item.userID)} className="text-red-600 cursor-pointer hover:text-red-800"><Trash/></button>
+                       </div>
                     </td>
                   </tr>
                 ))}

@@ -2,6 +2,7 @@ import { createUser } from '../../services/user.service';
 import { useState, useContext } from 'react';
 import { User, Mail, Lock, Phone, ShieldCheck, Users } from 'lucide-react';
 import { UserContext } from '../../context/UserProvider';
+import Swal from 'sweetalert2';
 function UserForm() {
   const inputClass =
     "w-full bg-white border border-slate-300 rounded-xl px-4 py-3 pl-11 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all";
@@ -20,32 +21,38 @@ function UserForm() {
 
 
   const SubmitForm = async (e: React.FormEvent) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  try {
-    const createSuccess = await createUser(
-      name, lastname, gender, tel, email, password, role
-    );
+    try {
+      const createSuccess = await createUser(
+        name, lastname, gender, tel, email, password, role
+      );
 
-    if (createSuccess) {
-      alert("success");
+      if (createSuccess) {
+        Swal.fire({
+          title: "ສຳເລັດ",
+          text: "ເພີ່ມສຳເລັດແລ້ວ",
+          icon: "success",
+          showConfirmButton: false,
+          timer: 2500
+        });
 
-      setRefresh((prev: boolean) => !prev);
+        setRefresh((prev: boolean) => !prev);
 
-      // reset
-      setName("");
-      setLastname("");
-      setGender("");
-      setTel("");
-      setEmail("");
-      setPassword("");
-      setRole("");
+        // reset
+        setName("");
+        setLastname("");
+        setGender("");
+        setTel("");
+        setEmail("");
+        setPassword("");
+        setRole("");
+      }
+    } catch (error) {
+      console.error(error);
+      alert("error");
     }
-  } catch (error) {
-    console.error(error);
-    alert("error");
-  }
-};
+  };
 
   return (
     <div className="p-6 lg:p-10">

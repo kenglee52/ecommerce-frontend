@@ -119,7 +119,7 @@ function App() {
             { title: "ຈັດສົ່ງໄວ", desc: "ຈັດສົ່ງທົ່ວປະເທດ ພາຍໃນ 1-2 ວັນ.", icon: "🚀" },
             { title: "ບໍລິການດີ", desc: "ທີມງານແອດມິນພ້ອມຊ່ວຍເຫຼືອ 24 ຊົ່ວໂມງ.", icon: "❤️" }
           ].map((item, index) => (
-            <div key={index} className="bg-white p-8 rounded-2xl shadow-lg border-b-4 border-red-500 hover:-translate-y-2 transition">
+            <div key={index} className="bg-white p-8 rounded-2xl shadow-lg border-2 border-gray-300 hover:-translate-y-2 transition">
               <div className="text-4xl mb-4">{item.icon}</div>
               <h3 className="text-xl font-bold mb-2">{item.title}</h3>
               <p className="text-slate-600">{item.desc}</p>

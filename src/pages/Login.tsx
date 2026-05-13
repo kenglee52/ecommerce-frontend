@@ -12,7 +12,12 @@ function Login() {
     let loginSuccess: boolean = await login(phoneNumber, password);
     if(loginSuccess){
          setError("")
-         navigate("/admin/dashboard");
+         if(localStorage.getItem("role") === "ລູກຄ້າ"){
+            navigate("/shop");
+         }
+         else{
+            navigate("/admin/dashboard");
+         }
     }
     else{
          setError("ເບີໂທລະສັບ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ")
@@ -62,7 +67,7 @@ function Login() {
                 required
                 value={phoneNumber}
                 onChange={(e) => setPhoneNumber(e.target.value)}
-                className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100 transition bg-slate-50"
+                className="w-full pl-11 pr-4 py-3 rounded-xl border-2 border-slate-200 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100 transition bg-slate-50"
                 placeholder="ຕົວຢ່າງ: 020 9X XX XX XX"
               />
             </div>
@@ -82,7 +87,7 @@ function Login() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100 transition bg-slate-50"
+                className="w-full pl-11 pr-4 py-3 rounded-xl border-2 border-slate-200 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100 transition bg-slate-50"
                 placeholder="••••••••"
               />
             </div>

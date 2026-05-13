@@ -7,18 +7,20 @@ interface NavbarProps {
   role?: string;
   profileImage?: string;
   variant?: 'brand' | 'light';
+  onLogout?: () => void;
 }
 
 const Navbar: React.FC<NavbarProps> = ({ 
   toggleSidebar, 
-  userName = "Somsak Keo", 
-  role = "Administrator",
-  profileImage = "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=100",
-  variant = 'brand'
+  userName = localStorage.getItem("username"), 
+  role = localStorage.getItem("role"),
+  profileImage = "https://cdn-icons-png.flaticon.com/512/8792/8792047.png",
+  variant = 'brand',
+  onLogout
 }) => {
   const isBrand = variant === 'brand';
   const navClass = isBrand
-    ? 'fixed top-0 z-50 w-full bg-red-800 text-white shadow-md'
+    ? 'fixed top-0 z-50 w-full bg-red-900 text-white shadow-md'
     : 'fixed top-0 z-50 w-full bg-white/70 backdrop-blur-xl border-b border-slate-200/60 transition-all';
 
   return (
@@ -74,6 +76,15 @@ const Navbar: React.FC<NavbarProps> = ({
                 <div className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full"></div>
               </div>
             </div>
+            {/* Logout button */}
+            {onLogout && (
+              <button
+                onClick={onLogout}
+                className={`ml-3 px-3 py-1 rounded-full font-semibold transition ${isBrand ? 'bg-white text-red-700 hover:bg-red-50' : 'bg-red-600 text-white hover:bg-red-700'}`}
+              >
+                Logout
+              </button>
+            )}
           </div>
 
         </div>

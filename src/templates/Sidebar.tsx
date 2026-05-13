@@ -55,14 +55,14 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen }) => {
       to: '/admin/base-data',
       sub: [
         { label: 'ຈັດການຂໍ້ມູນຜູ້ໃຊ້', to: '/admin/user' },
-        { label: 'ຈັດການຂໍ້ມູນຫົວໜ່ວຍ', to: '/admin/base-data/units' },
-        { label: 'ຈັດການຂໍ້ມູນປະເພດ', to: '/admin/base-data/categories' },
-        { label: 'ຈັດການຂໍ້ມູນຜູ້ສະໜອງ', to: '/admin/base-data/suppliers' },
-        { label: 'ຈັດການຂໍ້ມູນສິນຄ້າ', to: '/admin/base-data/products' },
+        { label: 'ຈັດການຂໍ້ມູນຫົວໜ່ວຍ', to: '/admin/unit' },
+        { label: 'ຈັດການຂໍ້ມູນປະເພດ', to: '/admin/category' },
+        { label: 'ຈັດການຂໍ້ມູນຜູ້ສະໜອງ', to: '/admin/supplier' },
+        { label: 'ຈັດການຂໍ້ມູນສິນຄ້າ', to: '/admin/product' },
       ],
     },
-    { title: 'ສັ່ງຊື້', icon: ShoppingCart, to: '/admin/orders' },
-    { title: 'ນຳເຂົ້າ', icon: Inbox, to: '/admin/receiving' },
+    { title: 'ສັ່ງຊື້', icon: ShoppingCart, to: '/admin/order' },
+    { title: 'ນຳເຂົ້າ', icon: Inbox, to: '/admin/import' },
     { title: 'ຈັດສົ່ງ', icon: Truck, to: '/admin/shipping' },
     {
       title: 'ລາຍງານ',
@@ -144,6 +144,9 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen }) => {
         </ul>
         <button onClick={()=>{
           localStorage.removeItem("userID");
+          localStorage.removeItem("role");
+          localStorage.removeItem("username");
+          localStorage.removeItem("tel");
           navigate("/")
         }} className='cursor-pointer bg-gradient-to-r from-red-600 to-red-800 p-3 w-full rounded-lg text-white mt-15'><div className="flex justify-center"><LogOut/>&nbsp;ອອກຈາກລະບົບ</div></button>
       </div>

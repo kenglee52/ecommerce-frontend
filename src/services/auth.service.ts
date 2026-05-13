@@ -16,6 +16,9 @@ export const login = async(tel: string, password: string) =>{
          const resData = await res.json();
          console.log(resData.userID);
          localStorage.setItem("userID", resData.userID);
+         localStorage.setItem("role", resData.role);
+         localStorage.setItem("username", resData.name);
+         localStorage.setItem("tel", resData.tel);
          return true;
       }
       else{
