@@ -143,7 +143,7 @@ const Cart = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 pt-24 pb-16 px-4 sm:px-6 lg:px-8 font-lao">
+    <div className="min-h-screen bg-slate-50 pt-10 pb-16 px-4 sm:px-6 lg:px-8 font-lao">
       <div className="max-w-6xl mx-auto">
         
         {/* Header */}
@@ -233,7 +233,6 @@ const Cart = () => {
                     <option value="ຮຸຸ່ງອາລຸນ">ຮຸຸ່ງອາລຸນ</option>
                     <option value="ອານຸສິດ">ອານຸສິດ</option>
                     <option value="ມີໄຊ">ມີໄຊ</option>
-                    <option value="HAL">HAL Logistics</option>
                   </select>
                 </div>
                 
@@ -247,6 +246,18 @@ const Cart = () => {
                   />
                 </div>
               </div>
+                <div className='mt-3'>
+                  <label className="text-sm font-medium text-slate-700 mb-2 block">ບໍລິສັດຂົນສົ່ງ <span className="text-red-500">*</span></label>
+                  <select 
+                    className="w-full border border-slate-200 bg-slate-50 rounded-xl px-4 py-3 text-slate-700 focus:bg-white focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none transition-all" 
+                    defaultValue=""
+                  >
+                    <option value="" disabled>-- ເລືອກທະນາຄານທີ່ຊຳລະເງິນ --</option>
+                    <option value="ທະນາຄານການຄ້າຕ່າງປະເທດ">ທະນາຄານການຄ້າຕ່າງປະເທດ</option>
+                    <option value="ທະນາຄານສົ່ງເສີມກະສິກຳ">ທະນາຄານສົ່ງເສີມກະສິກຳ</option>
+                    <option value="ທະນາຄານພັດທະນາລາວ">ທະນາຄານພັດທະນາລາວ</option>
+                  </select>
+                </div>
 
               <div className="mt-8 pt-6 border-t border-slate-100">
                 <div className="flex justify-between mb-2 items-center text-slate-600">
